@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganjil Genap Checker</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        input, button { padding: 10px; font-size: 16px; }
+        #hasil { margin-top: 20px; font-size: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Pengecek Bilangan Ganjil atau Genap</h1>
+    <input type="number" id="inputAngka" placeholder="Masukkan bilangan...">
+    <button onclick="cekGanjilGenap()">Cek Sekarang</button>
+    <p id="hasil"></p>
+
+    <script>
+        function cekGanjilGenap() {
+            const angka = document.getElementById('inputAngka').value;
+            const hasilElemen = document.getElementById('hasil');
+
+            if (angka === '') {
+                hasilElemen.textContent = 'Silakan masukkan sebuah angka.';
+                return;
+            }
+
+            if (Number(angka) % 2 === 0) {
+                hasilElemen.textContent = `Angka ${angka} adalah bilangan GENAP.`;
+            } else {
+                hasilElemen.textContent = `Angka ${angka} adalah bilangan GANJIL.`;
+            }
+        }
+    </script>
+
+</body>
+</html>

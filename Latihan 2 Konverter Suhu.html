@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konverter Suhu</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        input, button { padding: 10px; font-size: 16px; margin: 5px; }
+        #hasil { margin-top: 20px; font-size: 22px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Konverter Suhu</h1>
+    <input type="number" id="celcius" placeholder="Nilai [Celcius]">
+    <br>
+    <button onclick="konversi('fahrenheit')">Fahrenheit</button>
+    <button onclick="konversi('reamur')">Reamur</button>
+    <button onclick="konversi('kelvin')">Kelvin</button>
+    <p id="hasil"></p>
+
+    <script>
+        function konversi(jenis) {
+            const celcius = parseFloat(document.getElementById('celcius').value);
+            const hasilElemen = document.getElementById('hasil');
+
+            if (isNaN(celcius)) {
+                hasilElemen.textContent = 'Masukkan nilai Celcius yang valid.';
+                return;
+            }
+
+            let hasil;
+            if (jenis === 'fahrenheit') {
+                hasil = (9/5) * celcius + 32;
+                hasilElemen.textContent = `Hasil: ${hasil.toFixed(2)} °F`;
+            } else if (jenis === 'reamur') {
+                hasil = celcius * (4/5);
+                hasilElemen.textContent = `Hasil: ${hasil.toFixed(2)} °R`;
+            } else if (jenis === 'kelvin') {
+                hasil = celcius + 273;
+                hasilElemen.textContent = `Hasil: ${hasil.toFixed(2)} K`;
+            }
+        }
+    </script>
+
+</body>
+</html>

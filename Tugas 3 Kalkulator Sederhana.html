@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Sederhana</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        input { padding: 10px; font-size: 16px; margin-bottom: 10px; display: block; margin: 10px auto; }
+        button { padding: 10px 20px; font-size: 20px; margin: 5px; width: 50px; }
+    </style>
+</head>
+<body>
+
+    <h1>Kalkulator Sederhana</h1>
+    <input type="number" id="nilai1" placeholder="Nilai 1">
+    <input type="number" id="nilai2" placeholder="Nilai 2">
+
+    <div>
+        <button onclick="hitung('+')">+</button>
+        <button onclick="hitung('-')">-</button>
+        <button onclick="hitung('*')">*</button>
+        <button onclick="hitung('/')">/</button>
+    </div>
+
+    <script>
+        function hitung(operator) {
+            const nilai1 = parseFloat(document.getElementById('nilai1').value);
+            const nilai2 = parseFloat(document.getElementById('nilai2').value);
+
+            if (isNaN(nilai1) || isNaN(nilai2)) {
+                alert('Kedua nilai harus diisi dengan angka yang valid!');
+                return;
+            }
+
+            let hasil;
+            switch(operator) {
+                case '+':
+                    hasil = nilai1 + nilai2;
+                    break;
+                case '-':
+                    hasil = nilai1 - nilai2;
+                    break;
+                case '*':
+                    hasil = nilai1 * nilai2;
+                    break;
+                case '/':
+                    if (nilai2 === 0) {
+                        alert('Tidak bisa melakukan pembagian dengan nol!');
+                        return;
+                    }
+                    hasil = nilai1 / nilai2;
+                    break;
+            }
+            
+            alert(`Hasil dari ${nilai1} ${operator} ${nilai2} adalah ${hasil}`);
+        }
+    </script>
+
+</body>
+</html>

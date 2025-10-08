@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hitung Komisi MLM</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .container { border: 1px solid #ccc; padding: 20px; max-width: 500px; }
+        input { margin-bottom: 10px; padding: 5px; }
+        button { padding: 8px 15px; }
+        #hasil-container { margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Aplikasi Sederhana Hitung Komisi MLM</h2>
+        <hr>
+        <label for="jumlahOrang">Jumlah Orang :</label>
+        <input type="number" id="jumlahOrang">
+        
+        <label for="jumlahPenjualan">Jumlah Penjualan :</label>
+        <input type="number" id="jumlahPenjualan">
+        <br>
+        <button onclick="hitungKomisi()">Submit</button>
+
+        <div id="hasil-container"></div>
+    </div>
+
+    <script>
+        function hitungKomisi() {
+            const orang = parseInt(document.getElementById('jumlahOrang').value);
+            const penjualan = parseFloat(document.getElementById('jumlahPenjualan').value);
+            const hasilContainer = document.getElementById('hasil-container');
+            
+            if (isNaN(orang) || isNaN(penjualan)) {
+                hasilContainer.innerHTML = "<p>Input tidak valid!</p>";
+                return;
+            }
+
+            let komisi = 0;
+
+            if (orang < 10) {
+                komisi = 0.05 * penjualan;
+            } else if (orang >= 10 && orang <= 50) {
+                if (penjualan < 1000000) {
+                    komisi = 0.10 * penjualan;
+                } else {
+                    komisi = 0.125 * penjualan;
+                }
+            } else if (orang > 50) {
+                komisi = 0.15 * penjualan;
+            }
+            
+            hasilContainer.innerHTML = `
+                <p>Jumlah Orang : ${orang}</p>
+                <p>Jumlah Penjualan : ${penjualan.toLocaleString('id-ID')}</p>
+                <p><b>Hasil Komisi : ${komisi.toLocaleString('id-ID')}</b></p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
